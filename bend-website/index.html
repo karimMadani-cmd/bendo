@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEND — The Book of Shadows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  LOADING SCREEN                             -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-glyph">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path class="glyph-path" d="M50 5 L65 35 L95 38 L72 60 L79 90 L50 75 L21 90 L28 60 L5 38 L35 35 Z"/>
+        </svg>
+      </div>
+      <div class="loader-title">BEND</div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  CURSOR                                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  NAV                                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <nav id="nav">
+    <div class="nav-logo">BEND</div>
+    <ul class="nav-links">
+      <li><a href="#about">Story</a></li>
+      <li><a href="#characters">Entities</a></li>
+      <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-sound" id="soundToggle" title="Toggle sound">
+      <svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path id="soundWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path id="soundWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about" onclick="closeMobileMenu()">Story</a></li>
+      <li><a href="#characters" onclick="closeMobileMenu()">Entities</a></li>
+      <li><a href="#trailer" onclick="closeMobileMenu()">Trailer</a></li>
+      <li><a href="#gallery" onclick="closeMobileMenu()">Gallery</a></li>
+      <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  HERO                                       -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="hero">
+    <!-- Canvas for particle/shadow animation -->
+    <canvas id="heroCanvas"></canvas>
+
+    <!-- Radial gradient overlays -->
+    <div class="hero-vignette"></div>
+    <div class="hero-scanlines"></div>
+
+    <!-- Floating runes -->
+    <div class="rune-field" id="runeField"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">A story written in shadows</p>
+      <h1 class="hero-title">
+        <span class="title-b">B</span>
+        <span class="title-e">E</span>
+        <span class="title-n">N</span>
+        <span class="title-d">D</span>
+      </h1>
+      <p class="hero-tagline">
+        The book chose her.<br />
+        <em>Now everything will bend to her will — or break.</em>
+      </p>
+      <div class="hero-actions">
+        <a href="#trailer" class="btn-primary">
+          <span class="btn-text">Watch Trailer</span>
+          <span class="btn-glow"></span>
+        </a>
+        <a href="#about" class="btn-ghost">Enter the World</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  ABOUT                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-book" data-scroll>
+        <div class="book-wrapper">
+          <div class="book-cover">
+            <div class="book-glyph">
+              <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="100" height="140" rx="4" fill="none" stroke="#8b0000" stroke-width="1.5" opacity="0.6"/>
+                <path d="M60 30 L75 55 L100 60 L80 80 L85 105 L60 92 L35 105 L40 80 L20 60 L45 55 Z" fill="none" stroke="#cc0000" stroke-width="1" opacity="0.8"/>
+                <circle cx="60" cy="80" r="8" fill="#8b0000" opacity="0.5"/>
+                <line x1="30" y1="120" x2="90" y2="120" stroke="#8b0000" stroke-width="0.8" opacity="0.4"/>
+                <line x1="35" y1="130" x2="85" y2="130" stroke="#8b0000" stroke-width="0.8" opacity="0.3"/>
+                <line x1="40" y1="140" x2="80" y2="140" stroke="#8b0000" stroke-width="0.8" opacity="0.2"/>
+              </svg>
+            </div>
+            <div class="book-title-text">BEND</div>
+          </div>
+          <div class="book-pages"></div>
+        </div>
+        <div class="book-shadow-red"></div>
+        <div class="book-shadow-black"></div>
+      </div>
+
+      <div class="about-text" data-scroll>
+        <div class="section-label">The Story</div>
+        <h2 class="section-title">Before the world was written,<br/><em>two shadows existed.</em></h2>
+        <div class="about-body">
+          <p>
+            In the space between light and darkness, two ancient entities were born — one made of pure shadow, devouring all it touches; the other blazing red, an ember of uncontrollable power. For centuries, they hunted the same thing: <strong>the Book of Bend</strong>.
+          </p>
+          <p>
+            The book fell to Earth — and into the hands of <strong>Miraya</strong>, a girl who should never have existed. She did not choose the book. The book chose her.
+          </p>
+          <p>
+            Now both shadows want her. One to use her. One to consume her. And Miraya must learn the terrifying truth: <em>the book doesn't grant power. It reveals what was always there.</em>
+          </p>
+        </div>
+        <div class="about-stats">
+          <div class="stat"><span class="stat-num">2</span><span class="stat-label">Ancient Entities</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">1</span><span class="stat-label">Chosen Girl</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Consequences</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  CHARACTERS                                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="characters">
+    <div class="section-header" data-scroll>
+      <div class="section-label">The Entities</div>
+      <h2 class="section-title">Those who <em>bend</em> the world</h2>
+    </div>
+
+    <div class="characters-grid">
+
+      <!-- Black Shadow -->
+      <div class="char-card char-black" data-scroll>
+        <div class="char-bg-aura char-aura-black"></div>
+        <div class="char-silhouette">
+          <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" class="silhouette-svg">
+            <!-- Abstract black shadow figure -->
+            <defs>
+              <radialGradient id="blackGrad" cx="50%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="#1a1a2e" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="1"/>
+              </radialGradient>
+              <filter id="blackBlur">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <ellipse cx="100" cy="60" rx="35" ry="40" fill="url(#blackGrad)" filter="url(#blackBlur)"/>
+            <path d="M65 95 Q40 140 30 200 Q60 190 80 210 Q90 240 100 300 Q110 240 120 210 Q140 190 170 200 Q160 140 135 95 Z" fill="url(#blackGrad)" filter="url(#blackBlur)"/>
+            <!-- Wispy tendrils -->
+            <path d="M30 200 Q10 220 5 250 Q15 240 25 255" fill="none" stroke="#1a0a2e" stroke-width="3" opacity="0.7"/>
+            <path d="M170 200 Q190 215 200 245 Q188 238 180 252" fill="none" stroke="#1a0a2e" stroke-width="3" opacity="0.7"/>
+            <path d="M50 130 Q20 120 10 100" fill="none" stroke="#0d0d1a" stroke-width="4" opacity="0.5"/>
+            <path d="M150 130 Q180 120 195 100" fill="none" stroke="#0d0d1a" stroke-width="4" opacity="0.5"/>
+            <!-- Eyes - void -->
+            <ellipse cx="88" cy="55" rx="6" ry="8" fill="#000000"/>
+            <ellipse cx="112" cy="55" rx="6" ry="8" fill="#000000"/>
+            <ellipse cx="89" cy="55" rx="2" ry="3" fill="#0a0a2e" opacity="0.5"/>
+            <ellipse cx="113" cy="55" rx="2" ry="3" fill="#0a0a2e" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="char-info">
+          <h3 class="char-name">VAEL</h3>
+          <div class="char-title-badge">The Black Shadow</div>
+          <p class="char-desc">Born from the void before creation. Vael does not destroy — it <em>erases</em>. Every soul it consumes becomes another layer of its infinite darkness. It wants Miraya not for her power, but to silence the one force that can unmake it.</p>
+          <div class="char-trait">
+            <span class="trait-dot" style="background:#0d0d1a; border:1px solid #333;"></span>
+            <span>Silence · Erasure · Inevitability</span>
+          </div>
+        </div>
+        <div class="char-number">01</div>
+      </div>
+
+      <!-- Miraya -->
+      <div class="char-card char-miraya char-center" data-scroll>
+        <div class="char-bg-aura char-aura-miraya"></div>
+        <div class="char-silhouette">
+          <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" class="silhouette-svg">
+            <defs>
+              <radialGradient id="mirayaGrad" cx="50%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#3d1a1a"/>
+                <stop offset="60%" stop-color="#1a0505"/>
+                <stop offset="100%" stop-color="#0a0000"/>
+              </radialGradient>
+              <radialGradient id="bookGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#8b0000" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#8b0000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- Body -->
+            <ellipse cx="100" cy="55" rx="32" ry="35" fill="url(#mirayaGrad)"/>
+            <path d="M68 85 Q50 130 55 200 Q75 195 85 220 Q92 260 100 300 Q108 260 115 220 Q125 195 145 200 Q150 130 132 85 Z" fill="url(#mirayaGrad)"/>
+            <!-- Hair -->
+            <path d="M68 45 Q60 20 70 10 Q85 5 100 8 Q115 5 130 10 Q140 20 132 45" fill="#0a0000" stroke="none"/>
+            <path d="M68 45 Q55 80 50 130" fill="none" stroke="#0a0000" stroke-width="8"/>
+            <path d="M132 45 Q145 80 150 130" fill="none" stroke="#0a0000" stroke-width="8"/>
+            <!-- Eyes - glowing -->
+            <ellipse cx="88" cy="52" rx="7" ry="8" fill="#8b0000" opacity="0.9"/>
+            <ellipse cx="112" cy="52" rx="7" ry="8" fill="#8b0000" opacity="0.9"/>
+            <ellipse cx="88" cy="52" rx="3" ry="4" fill="#ff2020" opacity="0.9"/>
+            <ellipse cx="112" cy="52" rx="3" ry="4" fill="#ff2020" opacity="0.9"/>
+            <!-- Book held -->
+            <rect x="75" y="175" width="50" height="65" rx="3" fill="#1a0000" stroke="#8b0000" stroke-width="1.5" opacity="0.9"/>
+            <ellipse cx="100" cy="207" rx="12" ry="12" fill="url(#bookGlow)" opacity="0.9"/>
+            <path d="M100 197 L106 205 L115 207 L107 215 L109 224 L100 219 L91 224 L93 215 L85 207 L94 205 Z" fill="#cc0000" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="char-info">
+          <h3 class="char-name">MIRAYA</h3>
+          <div class="char-title-badge miraya-badge">The Chosen</div>
+          <p class="char-desc">She was ordinary until the book fell from a burning sky and opened at her feet. Now the shadows circle her like predators, and the book speaks only to her. She didn't ask for this power — but she refuses to let it break her.</p>
+          <div class="char-trait">
+            <span class="trait-dot" style="background:#8b0000;"></span>
+            <span>Defiance · Awakening · Chaos</span>
+          </div>
+        </div>
+        <div class="char-number miraya-num">02</div>
+      </div>
+
+      <!-- Red Shadow -->
+      <div class="char-card char-red" data-scroll>
+        <div class="char-bg-aura char-aura-red"></div>
+        <div class="char-silhouette">
+          <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" class="silhouette-svg">
+            <defs>
+              <radialGradient id="redGrad" cx="50%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="#8b0000"/>
+                <stop offset="60%" stop-color="#4a0000"/>
+                <stop offset="100%" stop-color="#1a0000"/>
+              </radialGradient>
+              <filter id="redGlow">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <ellipse cx="100" cy="58" rx="34" ry="38" fill="url(#redGrad)" filter="url(#redGlow)"/>
+            <path d="M66 92 Q45 145 50 210 Q80 195 90 220 Q95 255 100 300 Q105 255 110 220 Q120 195 150 210 Q155 145 134 92 Z" fill="url(#redGrad)" filter="url(#redGlow)"/>
+            <!-- Flame tendrils -->
+            <path d="M50 150 Q20 130 15 100 Q10 80 25 70" fill="none" stroke="#8b0000" stroke-width="4" opacity="0.7" filter="url(#redGlow)"/>
+            <path d="M150 150 Q180 130 185 100 Q190 80 175 70" fill="none" stroke="#8b0000" stroke-width="4" opacity="0.7" filter="url(#redGlow)"/>
+            <path d="M45 180 Q15 175 10 155" fill="none" stroke="#cc0000" stroke-width="3" opacity="0.5"/>
+            <path d="M155 180 Q185 175 190 155" fill="none" stroke="#cc0000" stroke-width="3" opacity="0.5"/>
+            <!-- Crack lines on body -->
+            <path d="M100 100 L95 120 L103 135 L98 160" fill="none" stroke="#ff2020" stroke-width="1" opacity="0.6"/>
+            <!-- Eyes - blazing -->
+            <ellipse cx="87" cy="53" rx="7" ry="9" fill="#ff2020" opacity="0.95" filter="url(#redGlow)"/>
+            <ellipse cx="113" cy="53" rx="7" ry="9" fill="#ff2020" opacity="0.95" filter="url(#redGlow)"/>
+            <ellipse cx="87" cy="53" rx="3" ry="4" fill="#ff8080" opacity="1"/>
+            <ellipse cx="113" cy="53" rx="3" ry="4" fill="#ff8080" opacity="1"/>
+          </svg>
+        </div>
+        <div class="char-info">
+          <h3 class="char-name">KAEL</h3>
+          <div class="char-title-badge red-badge">The Red Shadow</div>
+          <p class="char-desc">Where Vael erases, Kael <em>burns</em>. The red shadow was once a guardian — now it is a weapon with no master. It believes Miraya is the key to reclaiming its lost purpose. But power like Kael's always wants more than it's given.</p>
+          <div class="char-trait">
+            <span class="trait-dot" style="background:#cc0000;"></span>
+            <span>Hunger · Flame · Redemption</span>
+          </div>
+        </div>
+        <div class="char-number red-num">03</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  TRAILER                                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="trailer">
+    <div class="trailer-inner" data-scroll>
+      <div class="section-label" style="text-align:center;">The Trailer</div>
+      <h2 class="section-title" style="text-align:center;">Witness what was<br/><em>never meant to be found</em></h2>
+
+      <div class="trailer-frame">
+        <div class="trailer-corners">
+          <span class="tc tl"></span>
+          <span class="tc tr"></span>
+          <span class="tc bl"></span>
+          <span class="tc br"></span>
+        </div>
+        <div class="trailer-video-wrap">
+          <!-- Replace src with actual YouTube embed URL -->
+          <iframe
+            id="trailerFrame"
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=1&rel=0&modestbranding=1"
+            title="BEND — Official Trailer"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+          <div class="trailer-overlay" id="trailerOverlay">
+            <div class="play-btn" id="playBtn">
+              <div class="play-circle">
+                <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="30" cy="30" r="28" stroke="#cc0000" stroke-width="1.5"/>
+                  <circle cx="30" cy="30" r="28" stroke="#8b0000" stroke-width="1.5" opacity="0.4" class="play-pulse"/>
+                  <polygon points="24,18 44,30 24,42" fill="#cc0000"/>
+                </svg>
+              </div>
+              <span>Play Trailer</span>
+            </div>
+          </div>
+        </div>
+        <div class="trailer-label">BEND — OFFICIAL TRAILER &nbsp;|&nbsp; COMING SOON</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  GALLERY                                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="gallery">
+    <div class="section-header" data-scroll>
+      <div class="section-label">The World</div>
+      <h2 class="section-title">Fragments of <em>darkness</em></h2>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Each gallery card is a dark art piece generated by SVG -->
+      <div class="gallery-item gi-large" data-scroll>
+        <div class="gallery-art ga-1">
+          <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g1" cx="30%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#8b0000" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+              </radialGradient>
+              <radialGradient id="g1b" cx="80%" cy="30%" r="40%">
+                <stop offset="0%" stop-color="#1a0a2e" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="600" height="400" fill="#050005"/>
+            <rect width="600" height="400" fill="url(#g1b)"/>
+            <!-- Ground/surface lines -->
+            <line x1="0" y1="300" x2="600" y2="300" stroke="#1a0000" stroke-width="0.5" opacity="0.5"/>
+            <line x1="0" y1="320" x2="600" y2="320" stroke="#1a0000" stroke-width="0.3" opacity="0.3"/>
+            <!-- Black shadow figure -->
+            <ellipse cx="150" cy="160" rx="25" ry="30" fill="#0d0d1a" opacity="0.9"/>
+            <path d="M125 188 Q100 230 95 295 Q120 285 135 305 Q143 330 150 380 Q157 330 165 305 Q180 285 205 295 Q200 230 175 188 Z" fill="#0d0d1a" opacity="0.9"/>
+            <path d="M95 250 Q60 240 50 210" fill="none" stroke="#1a0a2e" stroke-width="5" opacity="0.7"/>
+            <path d="M205 250 Q240 235 255 205" fill="none" stroke="#1a0a2e" stroke-width="5" opacity="0.7"/>
+            <!-- Red shadow figure -->
+            <ellipse cx="450" cy="140" rx="28" ry="33" fill="#5a0000" opacity="0.9"/>
+            <path d="M422 170 Q398 215 400 285 Q428 272 440 295 Q445 318 450 370 Q455 318 460 295 Q472 272 500 285 Q502 215 478 170 Z" fill="#5a0000" opacity="0.9"/>
+            <path d="M400 230 Q365 218 352 185" fill="none" stroke="#8b0000" stroke-width="4" opacity="0.7"/>
+            <path d="M500 225 Q535 210 550 178" fill="none" stroke="#8b0000" stroke-width="4" opacity="0.7"/>
+            <!-- Book between them, glowing -->
+            <rect x="278" y="210" width="44" height="58" rx="3" fill="#0f0000" stroke="#8b0000" stroke-width="1.5"/>
+            <rect width="600" height="400" fill="url(#g1)" opacity="0.7"/>
+            <!-- Red glow from book -->
+            <radialGradient id="bookR" cx="50%" cy="62%" r="10%">
+              <stop offset="0%" stop-color="#cc0000" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#cc0000" stop-opacity="0"/>
+            </radialGradient>
+            <rect width="600" height="400" fill="url(#bookR)"/>
+            <!-- Stars/dust -->
+            <circle cx="80" cy="40" r="1" fill="#ffffff" opacity="0.3"/>
+            <circle cx="200" cy="80" r="0.8" fill="#ffffff" opacity="0.2"/>
+            <circle cx="350" cy="30" r="1.2" fill="#8b0000" opacity="0.4"/>
+            <circle cx="500" cy="60" r="0.8" fill="#ffffff" opacity="0.25"/>
+            <circle cx="560" cy="100" r="1" fill="#8b0000" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="gallery-caption">The First Meeting</div>
+      </div>
+
+      <div class="gallery-item" data-scroll>
+        <div class="gallery-art ga-2">
+          <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g2" cx="50%" cy="40%" r="55%">
+                <stop offset="0%" stop-color="#8b0000" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+              </radialGradient>
+            </defs>
+            <rect width="300" height="380" fill="#050000"/>
+            <rect width="300" height="380" fill="url(#g2)"/>
+            <!-- Book cover art -->
+            <rect x="60" y="50" width="180" height="240" rx="5" fill="#0a0000" stroke="#8b0000" stroke-width="2"/>
+            <rect x="68" y="58" width="164" height="224" rx="3" fill="none" stroke="#4a0000" stroke-width="0.8" opacity="0.6"/>
+            <!-- Title on book -->
+            <text x="150" y="100" font-family="serif" font-size="32" fill="#cc0000" text-anchor="middle" opacity="0.8" font-weight="bold">BEND</text>
+            <!-- Glyph on book -->
+            <path d="M150 130 L163 152 L188 156 L168 176 L173 201 L150 189 L127 201 L132 176 L112 156 L137 152 Z" fill="none" stroke="#8b0000" stroke-width="1.5" opacity="0.7"/>
+            <circle cx="150" cy="165" r="5" fill="#8b0000" opacity="0.8"/>
+            <!-- Blood/red drips -->
+            <path d="M120 290 Q118 300 119 310 Q121 298 122 310 Q123 300 124 310 Q124 300 126 308" fill="none" stroke="#8b0000" stroke-width="2" opacity="0.6"/>
+            <path d="M170 285 Q168 298 169 312 Q171 300 172 312 Q173 302 175 310" fill="none" stroke="#8b0000" stroke-width="2" opacity="0.6"/>
+            <!-- Glow below book -->
+            <ellipse cx="150" cy="300" rx="70" ry="15" fill="#8b0000" opacity="0.2"/>
+            <!-- Particles -->
+            <circle cx="80" cy="30" r="1" fill="#cc0000" opacity="0.5"/>
+            <circle cx="230" cy="20" r="1.2" fill="#cc0000" opacity="0.3"/>
+            <circle cx="40" cy="180" r="0.8" fill="#cc0000" opacity="0.4"/>
+            <circle cx="265" cy="200" r="1" fill="#cc0000" opacity="0.35"/>
+            <circle cx="150" cy="360" r="1" fill="#cc0000" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="gallery-caption">The Book of Bend</div>
+      </div>
+
+      <div class="gallery-item" data-scroll>
+        <div class="gallery-art ga-3">
+          <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g3" cx="50%" cy="35%" r="50%">
+                <stop offset="0%" stop-color="#3d1a1a" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+              </radialGradient>
+            </defs>
+            <rect width="300" height="380" fill="#020000"/>
+            <rect width="300" height="380" fill="url(#g3)"/>
+            <!-- Miraya silhouette -->
+            <ellipse cx="150" cy="80" rx="28" ry="32" fill="#1a0505"/>
+            <path d="M150 60 Q130 45 118 55 Q112 72 118 80" fill="#0a0000" stroke="none"/>
+            <path d="M150 60 Q170 45 182 55 Q188 72 182 80" fill="#0a0000" stroke="none"/>
+            <path d="M122 108 Q100 155 105 230 Q128 218 140 240 Q145 270 150 330 Q155 270 160 240 Q172 218 195 230 Q200 155 178 108 Z" fill="#1a0505"/>
+            <!-- Glowing eyes -->
+            <ellipse cx="140" cy="76" rx="5" ry="6" fill="#cc0000" opacity="0.9"/>
+            <ellipse cx="160" cy="76" rx="5" ry="6" fill="#cc0000" opacity="0.9"/>
+            <ellipse cx="140" cy="76" rx="2" ry="3" fill="#ff4040" opacity="1"/>
+            <ellipse cx="160" cy="76" rx="2" ry="3" fill="#ff4040" opacity="1"/>
+            <!-- Energy radiating -->
+            <path d="M150 150 Q140 130 120 125" fill="none" stroke="#8b0000" stroke-width="1" opacity="0.5"/>
+            <path d="M150 150 Q160 130 180 125" fill="none" stroke="#8b0000" stroke-width="1" opacity="0.5"/>
+            <path d="M150 150 Q130 160 110 155" fill="none" stroke="#4a0000" stroke-width="1" opacity="0.4"/>
+            <path d="M150 150 Q170 160 190 155" fill="none" stroke="#4a0000" stroke-width="1" opacity="0.4"/>
+            <!-- Red/black swirls in background -->
+            <path d="M30 50 Q80 30 100 80 Q120 130 80 140" fill="none" stroke="#8b0000" stroke-width="0.8" opacity="0.2"/>
+            <path d="M270 50 Q220 30 200 80 Q180 130 220 140" fill="none" stroke="#1a0a2e" stroke-width="0.8" opacity="0.2"/>
+          </svg>
+        </div>
+        <div class="gallery-caption">Miraya Awakens</div>
+      </div>
+
+      <div class="gallery-item gi-wide" data-scroll>
+        <div class="gallery-art ga-4">
+          <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0d0d1a"/>
+                <stop offset="50%" stop-color="#1a0505"/>
+                <stop offset="100%" stop-color="#0d0d1a"/>
+              </linearGradient>
+              <radialGradient id="moonGlow" cx="50%" cy="20%" r="25%">
+                <stop offset="0%" stop-color="#8b0000" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="600" height="260" fill="url(#skyGrad)"/>
+            <rect width="600" height="260" fill="url(#moonGlow)"/>
+            <!-- Moon/sun crescent -->
+            <circle cx="300" cy="55" r="35" fill="#0a0000" stroke="#8b0000" stroke-width="1" opacity="0.8"/>
+            <circle cx="310" cy="45" r="30" fill="#0d0d1a" opacity="0.95"/>
+            <!-- Landscape silhouette -->
+            <path d="M0 180 Q50 140 100 160 Q130 145 160 155 Q200 120 240 140 Q270 130 300 145 Q340 120 380 138 Q420 125 460 140 Q500 130 540 150 Q570 140 600 155 L600 260 L0 260 Z" fill="#070000"/>
+            <!-- Ruined structures -->
+            <rect x="200" y="120" width="8" height="60" fill="#0a0000" opacity="0.8"/>
+            <rect x="215" y="100" width="6" height="80" fill="#0a0000" opacity="0.8"/>
+            <rect x="375" y="110" width="8" height="70" fill="#0a0000" opacity="0.8"/>
+            <rect x="388" y="95" width="6" height="85" fill="#0a0000" opacity="0.8"/>
+            <!-- Stars -->
+            <circle cx="50" cy="30" r="0.8" fill="white" opacity="0.3"/>
+            <circle cx="120" cy="20" r="1" fill="white" opacity="0.2"/>
+            <circle cx="450" cy="25" r="0.8" fill="white" opacity="0.25"/>
+            <circle cx="520" cy="15" r="1" fill="#cc0000" opacity="0.3"/>
+            <circle cx="180" cy="45" r="0.7" fill="white" opacity="0.2"/>
+            <!-- Energy beams from ground -->
+            <line x1="300" y1="145" x2="300" y2="55" stroke="#8b0000" stroke-width="0.5" opacity="0.3"/>
+            <line x1="150" y1="158" x2="220" y2="90" stroke="#8b0000" stroke-width="0.4" opacity="0.15"/>
+            <line x1="450" y1="142" x2="380" y2="85" stroke="#8b0000" stroke-width="0.4" opacity="0.15"/>
+          </svg>
+        </div>
+        <div class="gallery-caption">The Night of the Falling Book</div>
+      </div>
+
+      <div class="gallery-item" data-scroll>
+        <div class="gallery-art ga-5">
+          <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g5" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#0a0020" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+              </radialGradient>
+            </defs>
+            <rect width="300" height="380" fill="#000005"/>
+            <rect width="300" height="380" fill="url(#g5)"/>
+            <!-- Vael's eye closeup -->
+            <ellipse cx="150" cy="190" rx="120" ry="70" fill="#050010" opacity="0.9"/>
+            <ellipse cx="150" cy="190" rx="50" ry="55" fill="#000"/>
+            <!-- Pupil - void -->
+            <ellipse cx="150" cy="190" rx="20" ry="25" fill="#000000"/>
+            <!-- Iris rings -->
+            <ellipse cx="150" cy="190" rx="50" ry="55" fill="none" stroke="#1a0a2e" stroke-width="1.5" opacity="0.5"/>
+            <ellipse cx="150" cy="190" rx="40" ry="45" fill="none" stroke="#1a0a2e" stroke-width="1" opacity="0.4"/>
+            <ellipse cx="150" cy="190" rx="30" ry="35" fill="none" stroke="#0d0d3a" stroke-width="0.8" opacity="0.5"/>
+            <!-- Dark tendrils from eye -->
+            <path d="M30 190 Q60 180 100 185" fill="none" stroke="#0d0d1a" stroke-width="5" opacity="0.5"/>
+            <path d="M270 190 Q240 180 200 185" fill="none" stroke="#0d0d1a" stroke-width="5" opacity="0.5"/>
+            <path d="M80 130 Q110 155 120 170" fill="none" stroke="#0a0a2e" stroke-width="3" opacity="0.4"/>
+            <path d="M220 130 Q190 155 180 170" fill="none" stroke="#0a0a2e" stroke-width="3" opacity="0.4"/>
+            <!-- Vignette / title -->
+            <text x="150" y="340" font-family="serif" font-size="14" fill="#333350" text-anchor="middle" opacity="0.6" letter-spacing="4">V A E L</text>
+          </svg>
+        </div>
+        <div class="gallery-caption">Into the Void</div>
+      </div>
+
+      <div class="gallery-item" data-scroll>
+        <div class="gallery-art ga-6">
+          <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g6" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#5a0000" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+              </radialGradient>
+            </defs>
+            <rect width="300" height="380" fill="#050000"/>
+            <rect width="300" height="380" fill="url(#g6)"/>
+            <!-- Kael's eye closeup -->
+            <ellipse cx="150" cy="190" rx="120" ry="70" fill="#1a0000" opacity="0.8"/>
+            <ellipse cx="150" cy="190" rx="50" ry="55" fill="#0a0000"/>
+            <ellipse cx="150" cy="190" rx="50" ry="55" fill="none" stroke="#8b0000" stroke-width="2" opacity="0.6"/>
+            <ellipse cx="150" cy="190" rx="30" ry="35" fill="none" stroke="#cc0000" stroke-width="1" opacity="0.5"/>
+            <!-- Burning pupil -->
+            <ellipse cx="150" cy="190" rx="18" ry="22" fill="#cc0000" opacity="0.4"/>
+            <ellipse cx="150" cy="190" rx="10" ry="13" fill="#ff4020" opacity="0.7"/>
+            <!-- Flame tendrils -->
+            <path d="M30 190 Q70 175 110 183" fill="none" stroke="#8b0000" stroke-width="5" opacity="0.5"/>
+            <path d="M270 190 Q230 175 190 183" fill="none" stroke="#8b0000" stroke-width="5" opacity="0.5"/>
+            <path d="M70 120 Q100 150 115 170" fill="none" stroke="#cc0000" stroke-width="2" opacity="0.4"/>
+            <path d="M230 120 Q200 150 185 170" fill="none" stroke="#cc0000" stroke-width="2" opacity="0.4"/>
+            <text x="150" y="340" font-family="serif" font-size="14" fill="#5a0000" text-anchor="middle" opacity="0.7" letter-spacing="4">K A E L</text>
+          </svg>
+        </div>
+        <div class="gallery-caption">The Burning Gaze</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  CONTACT                                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="contact-inner" data-scroll>
+      <div class="section-label" style="text-align:center;">Contact</div>
+      <h2 class="section-title" style="text-align:center;">Join the <em>shadow</em></h2>
+      <p class="contact-sub">Follow the project. Stay updated. Enter the world of BEND.</p>
+
+      <div class="contact-grid">
+        <div class="contact-form-wrap">
+          <form class="contact-form" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+              <input type="text" id="nameInput" placeholder="Your name" required />
+              <div class="form-line"></div>
+            </div>
+            <div class="form-group">
+              <input type="email" id="emailInput" placeholder="Your email" required />
+              <div class="form-line"></div>
+            </div>
+            <div class="form-group">
+              <textarea id="msgInput" placeholder="Your message..." rows="4" required></textarea>
+              <div class="form-line"></div>
+            </div>
+            <button type="submit" class="btn-primary form-submit">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-glow"></span>
+            </button>
+            <div class="form-success" id="formSuccess">Message sent. The shadows know your name.</div>
+          </form>
+        </div>
+
+        <div class="contact-socials">
+          <p class="socials-label">Follow BEND</p>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+              <span>Twitter / X</span>
+            </a>
+            <a href="#" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="#050000"/></svg>
+              <span>YouTube</span>
+            </a>
+            <a href="https://www.instagram.com/oe_peice?igsh=MXcycWZ3YzZhaXp6bg==" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a href="#" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.492c-1.53-.69-3.17-1.2-4.885-1.49a.075.075 0 0 0-.079.036c-.21.369-.444.85-.608 1.23a18.566 18.566 0 0 0-5.487 0 12.36 12.36 0 0 0-.617-1.23A.077.077 0 0 0 8.562 3c-1.714.29-3.354.8-4.885 1.491a.07.07 0 0 0-.032.027C.533 9.093-.32 13.555.099 17.961a.08.08 0 0 0 .031.055 20.03 20.03 0 0 0 5.993 2.98.078.078 0 0 0 .084-.026c.462-.62.874-1.275 1.226-1.963.021-.04.001-.088-.041-.104a13.201 13.201 0 0 1-1.872-.878.075.075 0 0 1-.008-.125c.126-.093.252-.19.372-.287a.075.075 0 0 1 .078-.01c3.927 1.764 8.18 1.764 12.061 0a.075.075 0 0 1 .079.009c.12.098.245.195.372.288a.075.075 0 0 1-.006.125c-.598.344-1.22.635-1.873.877a.075.075 0 0 0-.041.105c.36.687.772 1.341 1.225 1.962a.077.077 0 0 0 .084.028 19.963 19.963 0 0 0 6.002-2.981.076.076 0 0 0 .032-.054c.5-5.094-.838-9.52-3.549-13.442a.06.06 0 0 0-.031-.028z"/></svg>
+              <span>Discord</span>
+            </a>
+          </div>
+          <div class="contact-tagline">
+            <p><em>"The book is open. Will you read it?"</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  FOOTER                                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">BEND</div>
+      <p class="footer-copy">© 2025 BEND Project. All rights reserved. The book is real.</p>
+      <div class="footer-line"></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
